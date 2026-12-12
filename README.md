@@ -7,14 +7,9 @@
 ![Status](https://img.shields.io/badge/status-Live-brightgreen.svg)
 
 > 팀 **AI도 놀랄 팀**
-> 분야: ① IT·SW·로봇
 
 **🔗 라이브 데모**: https://drink-water-five-drab.vercel.app/
 **🔗 심사용 라이브 데모**: https://drink-water-five-drab.vercel.app/?judge=1 (대기 없이 알람을 바로 체험하는 버튼이 보이며, 이 접속은 통계에서 제외됩니다)
-**🎥 30팀 선발 전 3분 스피치 영상**: https://youtu.be/ApWkJ1hUQ2w
-**🎥 3분 소개 영상**: https://youtu.be/brr7TZhIT9o
-**🎥 최종 3분 스피치 영상**: https://youtu.be/ZgaB6vrxH0U
-**🎥 10분 발표 영상**: https://youtu.be/JCmAw9Xpjqg
 
 ---
 

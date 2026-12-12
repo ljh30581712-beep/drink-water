@@ -189,13 +189,6 @@
     width:24px; height:24px; font-size:12px; color:var(--text-dim); cursor:pointer;
     margin-left:8px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
   }
-  .video-chip-btn{
-    background:var(--panel-2); border:1px solid var(--teal-dim); border-radius:999px;
-    padding:4px 11px 4px 8px; font-size:11px; color:var(--teal); cursor:pointer;
-    margin-left:8px; line-height:1.4; display:inline-flex; align-items:center; gap:5px;
-    text-decoration:none; white-space:nowrap;
-  }
-  .video-chip-btn:hover{ background:rgba(14,156,140,.12); }
   .help-tabs{ display:flex; gap:6px; margin-bottom:14px; }
   .help-tab-btn{
     flex:1; background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
@@ -446,7 +439,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ 화면 플래시 켜짐',
       flashOff: '⚡ 화면 플래시 꺼짐',
       helpBtnLabel: '도움말 및 설정',
-      videoGuideBtn: '소개 영상 보기 (새 탭)',
       helpTabFaq: '❓ 자주 묻는 질문',
       helpTabSettings: '⚙️ 설정',
       helpTabFeedback: '💬 제보',
@@ -580,7 +572,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ Screen flash: On',
       flashOff: '⚡ Screen flash: Off',
       helpBtnLabel: 'Help & Settings',
-      videoGuideBtn: 'Watch intro video (new tab)',
       helpTabFaq: '❓ FAQ',
       helpTabSettings: '⚙️ Settings',
       helpTabFeedback: '💬 Report',
@@ -714,7 +705,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ 画面フラッシュ：オン',
       flashOff: '⚡ 画面フラッシュ：オフ',
       helpBtnLabel: 'ヘルプと設定',
-      videoGuideBtn: '紹介動画を見る（新しいタブ）',
       helpTabFaq: '❓ よくある質問',
       helpTabSettings: '⚙️ 設定',
       helpTabFeedback: '💬 報告',
@@ -828,7 +818,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ 屏幕闪光灯：开',
       flashOff: '⚡ 屏幕闪光灯：关',
       helpBtnLabel: '帮助与设置',
-      videoGuideBtn: '观看介绍视频（新标签页）',
       helpTabFaq: '❓ 常见问题',
       helpTabSettings: '⚙️ 设置',
       helpTabFeedback: '💬 反馈',
@@ -942,7 +931,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ Đèn flash màn hình: Bật',
       flashOff: '⚡ Đèn flash màn hình: Tắt',
       helpBtnLabel: 'Trợ giúp & Cài đặt',
-      videoGuideBtn: 'Xem video giới thiệu (tab mới)',
       helpTabFaq: '❓ Câu hỏi thường gặp',
       helpTabSettings: '⚙️ Cài đặt',
       helpTabFeedback: '💬 Phản hồi',
@@ -1056,7 +1044,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ แฟลชหน้าจอ: เปิด',
       flashOff: '⚡ แฟลชหน้าจอ: ปิด',
       helpBtnLabel: 'ช่วยเหลือและตั้งค่า',
-      videoGuideBtn: 'ดูวิดีโอแนะนำ (แท็บใหม่)',
       helpTabFaq: '❓ คำถามที่พบบ่อย',
       helpTabSettings: '⚙️ ตั้งค่า',
       helpTabFeedback: '💬 แจ้งปัญหา',
@@ -1170,7 +1157,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ Lampu Kilat Layar: Aktif',
       flashOff: '⚡ Lampu Kilat Layar: Nonaktif',
       helpBtnLabel: 'Bantuan & Pengaturan',
-      videoGuideBtn: 'Tonton video pengantar (tab baru)',
       helpTabFaq: '❓ Pertanyaan Umum',
       helpTabSettings: '⚙️ Pengaturan',
       helpTabFeedback: '💬 Laporan',
@@ -1284,7 +1270,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       flashOn: '⚡ Screen Flash: Naka-on',
       flashOff: '⚡ Screen Flash: Naka-off',
       helpBtnLabel: 'Tulong at Mga Setting',
-      videoGuideBtn: 'Panoorin ang video (bagong tab)',
       helpTabFaq: '❓ Mga Madalas Itanong',
       helpTabSettings: '⚙️ Mga Setting',
       helpTabFeedback: '💬 Ulat',
@@ -1579,7 +1564,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
           <button class="feedback-chip-btn" id="btnQuickFeedback" aria-label="${t('helpTabFeedback')}">${t('helpTabFeedback')}</button>
           <span class="status-dot ${state.alarm ? 'alarm' : (state.running?'on':'')}"></span>
           ${state.alarm ? t('statusAlarm') : (state.running ? t('statusOn') : t('statusOff'))}
-          <a class="video-chip-btn" href="video.html" target="_blank" rel="noopener" aria-label="${t('videoGuideBtn')}">🎬 ${t('videoGuideBtn')}</a>
           <button class="help-btn" id="btnOpenHelp" aria-label="${t('helpBtnLabel')}" title="${t('helpBtnLabel')}">🔍</button>
         </div>
       </div>

@@ -7,14 +7,9 @@
 ![Status](https://img.shields.io/badge/status-Live-brightgreen.svg)
 
 > 团队 **AI도 놀랄 팀（连AI都会惊讶的团队）**
-> 领域：① IT·软件·机器人
 
 **🔗 在线演示**: https://drink-water-five-drab.vercel.app/
 **🔗 评审用在线演示**: https://drink-water-five-drab.vercel.app/?judge=1 （会显示无需等待、立即体验闹钟的按钮；此次访问不计入统计）
-**🎥 入选30强之前的3分钟演讲视频**: https://youtu.be/ApWkJ1hUQ2w
-**🎥 3分钟介绍视频**: https://youtu.be/brr7TZhIT9o
-**🎥 最终3分钟演讲视频**: https://youtu.be/ZgaB6vrxH0U
-**🎥 10分钟演讲视频**: https://youtu.be/JCmAw9Xpjqg
 
 ---
 

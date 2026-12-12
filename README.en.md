@@ -7,14 +7,9 @@
 ![Status](https://img.shields.io/badge/status-Live-brightgreen.svg)
 
 > Team **AI도 놀랄 팀 (Even AI Would Be Surprised)**
-> Category: ① IT·SW·Robotics
 
 **🔗 Live demo**: https://drink-water-five-drab.vercel.app/
 **🔗 Judge live demo**: https://drink-water-five-drab.vercel.app/?judge=1 (shows a button to trigger an alarm instantly; this visit is excluded from the statistics)
-**🎥 3-minute pitch (before the Top 30 selection)**: https://youtu.be/ApWkJ1hUQ2w
-**🎥 3-minute intro video**: https://youtu.be/brr7TZhIT9o
-**🎥 Final 3-minute pitch**: https://youtu.be/ZgaB6vrxH0U
-**🎥 10-minute presentation**: https://youtu.be/JCmAw9Xpjqg
 
 ---
 
