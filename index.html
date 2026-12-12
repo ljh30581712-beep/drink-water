@@ -6,8 +6,8 @@
 <title>Water-Cycle 음수 타이머 · AI 물 마시기 인증 알람</title>
 <meta name="google-site-verification" content="guBA3i4oWBeQKQD2KMjV431jBhOPCuWgltp_nBFNSyY" />
 <meta name="naver-site-verification" content="33d8cbe895185285c855154f42a09bc48eebc2f9" />
-<meta name="description" content="Water-Cycle(음수 타이머): 정해진 시간에 알람이 울리고, 실제로 물 마시는 모습을 AI가 사진으로 확인해야 알람이 꺼지는 수분 섭취 습관 웹앱. 제4회 NAVER OGQ마켓 AI Competition 출품작 · AI도 놀랄 팀">
-<meta name="keywords" content="Water-Cycle, 워터사이클, 음수 타이머, 물 마시기 알람, 수분 섭취, AI 인증, AI도 놀랄 팀, OGQ AI Competition">
+<meta name="description" content="Water-Cycle(음수 타이머): 정해진 시간에 알람이 울리고, 실제로 물 마시는 모습을 AI가 사진으로 확인해야 알람이 꺼지는 수분 섭취 습관 웹앱.">
+<meta name="keywords" content="Water-Cycle, 워터사이클, 음수 타이머, 물 마시기 알람, 수분 섭취, AI 인증, AI도 놀랄 팀">
 <link rel="canonical" href="https://drink-water-five-drab.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://drink-water-five-drab.vercel.app/">
@@ -236,20 +236,6 @@
   body.light .verdict.no{ background:rgba(220,38,38,.08); border:1px solid #F3B4B4; }
   body.light .verdict.yes{ background:rgba(14,156,140,.1); }
 
-  .ogq-sticker-card{
-    display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:10px;
-    background:var(--panel-2); border:1px solid var(--teal-dim); border-radius:14px; padding:16px 12px 14px;
-    animation: stickerPop .35s cubic-bezier(.25,1.4,.5,1);
-  }
-  .ogq-sticker-caption{ font-size:11px; color:var(--teal); letter-spacing:.04em; }
-  .ogq-sticker-img{ width:110px; height:110px; border-radius:16px; object-fit:cover; box-shadow:0 4px 16px rgba(94,234,212,.25); }
-  .ogq-sticker-label{ font-size:12px; color:var(--text-dim); }
-  @keyframes stickerPop{
-    0%{ opacity:0; transform:scale(.6) rotate(-8deg); }
-    70%{ transform:scale(1.08) rotate(2deg); }
-    100%{ opacity:1; transform:scale(1) rotate(0); }
-  }
-
   .footnote{ font-size:11px; color:var(--text-dim); line-height:1.6; text-align:center; margin-top:18px; }
 
   .lang-switch{ display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; align-items:center; }
@@ -359,7 +345,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
     consentChecked: false,   // 동의 모달 안의 체크박스 상태 (필수)
     dontShowAgainChecked: false, // "다시 표시하지 않기" 체크박스 상태 (선택)
     screenFlashOn: false,    // 촬영 시 화면 플래시 사용 여부 (기본값 꺼짐, 필요시 사용자가 켤 수 있음). 전면 카메라엔 물리 플래시가 없어 화면 밝기로 대체, 판별 정확도 향상용
-    sticker: null, // 음수 인증 성공 시 보여줄 OGQ 스티커 (선택 보너스 기능, 실패해도 핵심 기능엔 영향 없음)
     // 심사용 "지금 알람 테스트" 버튼은 일반 사용자에게는 숨기고, URL에 ?judge=1이 붙은
     // 경우에만 보이게 한다. 실제 배포 링크(가족·지인에게 공유하는 링크)는 이 파라미터가
     // 없으므로 버튼이 보이지 않고, 심사위원·멘토용 링크에만 ?judge=1을 붙여 안내한다.
@@ -425,7 +410,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: '오류: ',
       btnTest: '⚡ 지금 알람 테스트 (심사용)',
       btnRetry: '🔄 다시 촬영하기',
-      stickerCaption: '오늘의 보상',
       statsTitle: '수분 섭취 기록',
       statsAttempts: '총 시도',
       statsSuccess: '성공',
@@ -560,7 +544,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'Error: ',
       btnTest: '⚡ Trigger Alarm Now (Demo)',
       btnRetry: '🔄 Retake Photo',
-      stickerCaption: "Today's reward",
       statsTitle: 'Hydration Record',
       statsAttempts: 'Attempts',
       statsSuccess: 'Success',
@@ -695,7 +678,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'エラー: ',
       btnTest: '⚡ 今すぐアラームテスト（デモ用）',
       btnRetry: '🔄 再撮影する',
-      stickerCaption: '今日のごほうび',
       statsTitle: '水分補給記録',
       statsAttempts: '総試行回数',
       statsSuccess: '成功',
@@ -810,7 +792,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: '错误：',
       btnTest: '⚡ 立即测试闹钟（评审专用）',
       btnRetry: '🔄 重新拍摄',
-      stickerCaption: '今日奖励',
       statsTitle: '饮水记录',
       statsAttempts: '总次数',
       statsSuccess: '成功',
@@ -925,7 +906,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'Lỗi: ',
       btnTest: '⚡ Kiểm tra báo thức ngay (dành cho giám khảo)',
       btnRetry: '🔄 Chụp lại',
-      stickerCaption: 'Phần thưởng hôm nay',
       statsTitle: 'Nhật ký uống nước',
       statsAttempts: 'Tổng số lần',
       statsSuccess: 'Thành công',
@@ -1040,7 +1020,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'ข้อผิดพลาด: ',
       btnTest: '⚡ ทดสอบเสียงปลุกทันที (สำหรับกรรมการ)',
       btnRetry: '🔄 ถ่ายใหม่อีกครั้ง',
-      stickerCaption: 'รางวัลวันนี้',
       statsTitle: 'บันทึกการดื่มน้ำ',
       statsAttempts: 'จำนวนครั้งทั้งหมด',
       statsSuccess: 'สำเร็จ',
@@ -1155,7 +1134,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'Kesalahan: ',
       btnTest: '⚡ Uji Alarm Sekarang (untuk Juri)',
       btnRetry: '🔄 Foto Ulang',
-      stickerCaption: 'Hadiah hari ini',
       statsTitle: 'Catatan Minum Air',
       statsAttempts: 'Total Percobaan',
       statsSuccess: 'Berhasil',
@@ -1270,7 +1248,6 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       genericError: 'Error: ',
       btnTest: '⚡ I-test Ngayon ang Alarm (para sa Hurado)',
       btnRetry: '🔄 Kunan Muli',
-      stickerCaption: 'Gantimpala ngayon',
       statsTitle: 'Talaan ng Pag-inom',
       statsAttempts: 'Kabuuang Pagsubok',
       statsSuccess: 'Tagumpay',
@@ -1764,19 +1741,7 @@ const { useState, useEffect, useRef, useCallback } = (() => {
     if(state.verdict === 'pending'){
       verdictHtml = `<div class="verdict pending">${t('verdictPending')}</div>`;
     } else if(state.verdict === 'yes'){
-      if(state.sticker && state.sticker.available){
-        // 스티커가 있으면 성공 화면의 주인공으로 크게 보여주고, 텍스트는 그 아래 보조로 배치
-        verdictHtml = `
-          <div class="ogq-sticker-card">
-            <div class="ogq-sticker-caption">${t('stickerCaption')}</div>
-            <img src="${state.sticker.imageUrl}" alt="${state.sticker.title}" class="ogq-sticker-img">
-            <div class="ogq-sticker-label">${state.sticker.title}</div>
-          </div>
-          <div class="verdict yes">${t('verdictYes', state.verdictReason)}</div>
-        `;
-      } else {
-        verdictHtml = `<div class="verdict yes">${t('verdictYes', state.verdictReason)}</div>`;
-      }
+      verdictHtml = `<div class="verdict yes">${t('verdictYes', state.verdictReason)}</div>`;
     } else if(state.verdict === 'no'){
       verdictHtml = `<div class="verdict no">${t('verdictNo', state.verdictReason)}</div>`;
     }
@@ -2288,28 +2253,12 @@ const { useState, useEffect, useRef, useCallback } = (() => {
     render();
   }
 
-  // ---------- OGQ 스티커 (보너스 기능) ----------
-  // 촬영 완료 후가 아니라 카메라를 여는 시점에 미리 불러와둬서, 인증 성공 순간 지연 없이 바로 보여준다.
-  // 실패해도 조용히 무시 - 음수 인증이라는 핵심 기능엔 전혀 영향 없음.
-  async function prefetchSticker(){
-    state.sticker = null;
-    try{
-      const res = await fetch('/api/sticker');
-      const data = await res.json();
-      if(data.available){
-        state.sticker = data;
-        if(state.camOpen) render(); // 이미 다른 화면으로 넘어갔으면 조용히 버림
-      }
-    }catch(e){ /* 보너스 기능이므로 실패해도 무시 */ }
-  }
-
   // ---------- camera ----------
   async function openCamera(){
     trackEvent('start');                 // 핵심 행동 시작(촬영 시도)
     state.camOpen = true;
     state.verdict = null;
     render();
-    prefetchSticker();
     try{
       const stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode: 'user' }, audio:false });
       state.stream = stream;
@@ -2394,8 +2343,7 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       state.verdictReason = reason;
       render();
       if(isYes){
-        const closeDelay = (state.sticker && state.sticker.available) ? 2000 : 900; // 스티커가 커져서 감상 시간도 늘림
-        setTimeout(()=>{ closeCamera(); completeDrink(); }, closeDelay);
+        setTimeout(()=>{ closeCamera(); completeDrink(); }, 900);
       }
     } catch(err){
       state.verdict = 'no';

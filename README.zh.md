@@ -6,15 +6,15 @@
 ![Languages](https://img.shields.io/badge/i18n-8%20languages-teal.svg)
 ![Status](https://img.shields.io/badge/status-Live-brightgreen.svg)
 
-> 第4届 NAVER OGQ Market AI Competition 参赛作品 · 团队 **AI도 놀랄 팀（连AI都会惊讶的团队）**
+> 团队 **AI도 놀랄 팀（连AI都会惊讶的团队）**
 > 领域：① IT·软件·机器人
 
 **🔗 在线演示**: https://drink-water-five-drab.vercel.app/
 **🔗 评审用在线演示**: https://drink-water-five-drab.vercel.app/?judge=1 （会显示无需等待、立即体验闹钟的按钮；此次访问不计入统计）
 **🎥 入选30强之前的3分钟演讲视频**: https://youtu.be/ApWkJ1hUQ2w
-**🎥 第4周3分钟演讲视频**: https://youtu.be/brr7TZhIT9o
+**🎥 3分钟介绍视频**: https://youtu.be/brr7TZhIT9o
 **🎥 最终3分钟演讲视频**: https://youtu.be/ZgaB6vrxH0U
-**🎥 10分钟路演视频（第7周）**: https://youtu.be/JCmAw9Xpjqg
+**🎥 10分钟演讲视频**: https://youtu.be/JCmAw9Xpjqg
 
 ---
 
@@ -89,7 +89,6 @@ graph TD
 | 登录 · 云端存储 | Firebase Authentication（谷歌登录）、Cloud Firestore |
 | 测量 · 反馈 | Firestore `events`（匿名事件） · `feedback`（反馈箱）、Web3Forms（反馈邮件转发） |
 | 推送通知 | Firebase Cloud Messaging（网页推送）、Service Worker、Firebase Admin SDK（`api/push.js`）、cron-job.org（1分钟调度） |
-| 加分功能 | OGQ Market API — 认证成功时的贴纸奖励（`api/sticker.js`） |
 | 部署 | Vercel |
 | 版本管理 | GitHub |
 | 多语言 | 한국어 / English / 日本語 / 中文 / Tiếng Việt / ภาษาไทย / Bahasa Indonesia / Tagalog（共8种语言，自行实现的i18n） |
@@ -108,14 +107,13 @@ npm i -g vercel
 vercel dev
 # 运行前需要注册环境变量。
 #  - GEMINI_API_KEY : 在 Google AI Studio (https://aistudio.google.com/apikey) 申请
-#  - OGQ_API_KEY    : （可选）用于OGQ Market贴纸。没有它核心功能也能正常运行
 # 若要使用登录/云端存储功能，需要创建Firebase项目，
 # 并把 index.html 中 firebaseConfig 的值替换为你自己项目的值。
 ```
 
 ### 部署
 1. 将GitHub仓库导入（Import）到Vercel
-2. 在Vercel项目的Settings → Environment Variables中注册 `GEMINI_API_KEY`（必需）、`OGQ_API_KEY`（可选）。如需推送通知，还需注册 `FIREBASE_SERVICE_ACCOUNT`（Firebase服务账号JSON）和 `CRON_SECRET`（任意字符串）
+2. 在Vercel项目的Settings → Environment Variables中注册 `GEMINI_API_KEY`（必需）。如需推送通知，还需注册 `FIREBASE_SERVICE_ACCOUNT`（Firebase服务账号JSON）和 `CRON_SECRET`（任意字符串）
 3. Deploy
 4. （可选）在Firebase控制台启用Authentication（谷歌登录）和Firestore，并把部署后的域名添加到“已授权的域名”
 5. （可选）发布Firestore规则（`firestore.rules`）：events和feedback仅可写入，读取仅限所有者账号
@@ -132,7 +130,6 @@ vercel dev
 | 使用方式 | 用Vision（图像理解）功能分析用户拍摄的一张照片，判定是否为“喝水/饮料的动作”。以JSON形式接收判定结果（true/false）和简短理由，据此决定是否解除闹钟 |
 | 冗余设计的原因 | 热门模型有时响应会暂时延迟，此时自动切换到同一服务内更轻量的模型，以提高服务稳定性 |
 | 使用范围 | **认证方式只有AI拍照判定。** 仅点击按钮或扫描二维码不能完成认证，没有AI判定，服务就无法成立。 |
-| 辅助API | OGQ Market API — 验证成功后提供OGQ Market贴纸作为奖励(`api/sticker.js`)。它是独立于AI判定的附加功能,调用失败也不影响验证、闹钟等核心功能 |
 
 **开发辅助工具（在策划与制作过程中使用）**
 
@@ -162,7 +159,6 @@ vercel dev
 - **多语言**: 한국어 / English / 日本語 / 中文 / Tiếng Việt / ภาษาไทย / Bahasa Indonesia / Tagalog 共8种语言实时切换（AI判定理由也以所选语言返回）
 - **深色/浅色模式**: 即时切换屏幕主题的明暗色调
 - **无障碍/稳定性**: 离线状态提示、读屏器标签、按原因区分的错误提示（超出额度/超时/服务器繁忙/网络等）
-- **OGQ贴纸奖励**: 认证成功时展示OGQ Market贴纸作为奖励（即使失败也不影响核心功能）
 - **设置**: 振动、3种闹钟铃声、每日开始时间（考虑倒班）、拍摄前的屏幕补光、隐私同意提示
 - **匿名测量**: 以匿名ID记录访问、开始、完成、回访、错误事件（在所有者仪表盘中查看）
 - **故障与建议反馈**: 应用内💬反馈按钮 → 同时发送到反馈箱和邮箱
@@ -172,7 +168,7 @@ vercel dev
 
 ## 9. 未来扩展构想
 
-以下内容尚未实现，是8周辅导结束后仍会继续发展的计划。
+以下内容尚未实现，是今后会继续发展的计划。
 
 - **双闹钟结构**: 增加与离开作业区时间相匹配的第二次闹钟
 - **倒班模式自动调整**: 随着换班自动更改闹钟周期
@@ -228,7 +224,7 @@ Water-Cycle的核心原理（**“固定时间响起闹钟 → 用AI验证真实
 - **二级咨询渠道**: 应用内💬反馈按钮（已运行）接收错误和建议，并计划增加GitHub Issues作为官方故障反馈入口
 - **响应目标**: 服务中断级别的错误，目标是确认后24小时内做出首次响应（目前是团队项目阶段的目标值，正式商业化时计划具体化为SLA）
 
-### 第8周之后的运营计划
+### 后续运营计划
 - **故障处理**：通过应用内💬反馈按钮提交的错误和建议会立即送达收件箱和邮箱，确认后马上修复。同时定期查看实时看板中的AI错误记录（类型、状态码、耗时），出现错误就分析原因并修复。
 - **维护成本**：目前在免费套餐额度内运行，没有固定的月费用（托管：Vercel；数据库、登录、推送通知：Firebase；提醒调度：cron-job.org）。只有在用户增多、AI判定（Gemini）调用量超过额度时才会产生费用，届时将按使用量考虑升级付费套餐。照片不会保存在服务器上，因此也没有存储费用。
 - **扩大用户**：已开通Instagram账号（@water_cycle.ai），正在准备产品推广的Reels视频。通过看板确认新用户是否会再次访问，并据此改进。
@@ -245,7 +241,7 @@ Water-Cycle的核心原理（**“固定时间响起闹钟 → 用AI验证真实
 - **运营方面**: 利用现有工作动线，无需额外耗时即可养成习惯
 - **数据方面**: 通过认证数据的积累，可用作个人/部门健康管理指标
 
-## 14. 测量与改进（W6~W8）
+## 14. 测量与改进
 
 ### 应用自己记录的指标
 我们不靠问卷，而是靠**应用自己留下的匿名事件**来测量。不保存可识别个人身份的信息，只使用每个浏览器随机生成的匿名ID。
@@ -268,10 +264,10 @@ Water-Cycle的核心原理（**“固定时间响起闹钟 → 用AI验证真实
 | 完成 | 15 |
 | 回访 | 7 |
 
-- **北极星指标**：最近7天内通过AI验证的外部用户 **13人**（W1起点0人 → 目标10人，达成率130%）
+- **北极星指标**：最近7天内通过AI验证的外部用户 **13人**（起点0人 → 目标10人，达成率130%）
 - 最大的流失出现在 **访问 → 开始（33 → 15，54.5%）**，尝试拍照的15人全部通过了验证。
 - 在其他日期再次到访的用户为 **7 / 33（21.2%）**。第1周的30名用户中，第2周（仅10/12一天）再次到访的有4人（13.3%），由于第2周只有一天，属于暂定值。
-- 测量期间为 2026-10-05 ~ 10-12（8天），外部事件321条，已排除团队及评审访问57条。样本较小，数字只反映趋势。（看板截图附在第8周最终KPI报告中）
+- 测量期间为 2026-10-05 ~ 10-12（8天），外部事件321条，已排除团队及评审访问57条。样本较小，数字只反映趋势。
 
 ### 仪表盘访问方式
 `stats.html`（漏斗·留存·按日统计·AI错误记录）和 `inbox.html`（反馈箱）**必须使用所有者的谷歌账号登录**才能读取数据。即使页面网址公开，数据也会被Firestore安全规则拦截。评审时，会在提交材料中附上仪表盘截图。

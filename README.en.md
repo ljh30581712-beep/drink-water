@@ -6,15 +6,15 @@
 ![Languages](https://img.shields.io/badge/i18n-8%20languages-teal.svg)
 ![Status](https://img.shields.io/badge/status-Live-brightgreen.svg)
 
-> Entry for the 4th NAVER OGQ Market AI Competition · Team **AI도 놀랄 팀 (Even AI Would Be Surprised)**
+> Team **AI도 놀랄 팀 (Even AI Would Be Surprised)**
 > Category: ① IT·SW·Robotics
 
 **🔗 Live demo**: https://drink-water-five-drab.vercel.app/
 **🔗 Judge live demo**: https://drink-water-five-drab.vercel.app/?judge=1 (shows a button to trigger an alarm instantly; this visit is excluded from the statistics)
 **🎥 3-minute pitch (before the Top 30 selection)**: https://youtu.be/ApWkJ1hUQ2w
-**🎥 Week 4 3-minute pitch**: https://youtu.be/brr7TZhIT9o
+**🎥 3-minute intro video**: https://youtu.be/brr7TZhIT9o
 **🎥 Final 3-minute pitch**: https://youtu.be/ZgaB6vrxH0U
-**🎥 10-minute pitch (Week 7)**: https://youtu.be/JCmAw9Xpjqg
+**🎥 10-minute presentation**: https://youtu.be/JCmAw9Xpjqg
 
 ---
 
@@ -89,7 +89,6 @@ graph TD
 | Login · cloud storage | Firebase Authentication (Google login), Cloud Firestore |
 | Measurement · reports | Firestore `events` (anonymous events) · `feedback` (inbox), Web3Forms (report e-mail delivery) |
 | Push notifications | Firebase Cloud Messaging (web push), service worker, Firebase Admin SDK (`api/push.js`), cron-job.org (1-minute scheduler) |
-| Bonus | OGQ Market API — sticker reward on successful verification (`api/sticker.js`) |
 | Deployment | Vercel |
 | Version control | GitHub |
 | Languages | 한국어 / English / 日本語 / 中文 / Tiếng Việt / ภาษาไทย / Bahasa Indonesia / Tagalog (8 languages, in-house i18n) |
@@ -108,14 +107,13 @@ npm i -g vercel
 vercel dev
 # Register these environment variables before running:
 #  - GEMINI_API_KEY : issued at Google AI Studio (https://aistudio.google.com/apikey)
-#  - OGQ_API_KEY    : (optional) for OGQ Market stickers; the core feature works without it
 # To use login / cloud storage, create a Firebase project and replace
 # the firebaseConfig values in index.html with your own.
 ```
 
 ### Deploy
 1. Import the GitHub repository into Vercel
-2. In Vercel Project Settings → Environment Variables, add `GEMINI_API_KEY` (required) and `OGQ_API_KEY` (optional). For push notifications, also add `FIREBASE_SERVICE_ACCOUNT` (Firebase service account JSON) and `CRON_SECRET` (any random string)
+2. In Vercel Project Settings → Environment Variables, add `GEMINI_API_KEY` (required). For push notifications, also add `FIREBASE_SERVICE_ACCOUNT` (Firebase service account JSON) and `CRON_SECRET` (any random string)
 3. Deploy
 4. (Optional) Enable Authentication (Google login) and Firestore in the Firebase console, and add the deployed domain to "Authorized domains"
 5. (Optional) Publish the Firestore rules (`firestore.rules`): `events` and `feedback` are write-only; reading is limited to the owner account
@@ -132,7 +130,6 @@ vercel dev
 | How it is used | Analyzes one user-captured photo with Vision (image understanding) to decide whether the person is drinking water/a beverage. Receives the result (true/false) and a short reason as JSON and decides whether to dismiss the alarm |
 | Why redundancy | When a popular model responds slowly, the service automatically switches to a lighter model in the same service to keep it stable |
 | Scope | **AI photo verification is the only verification method.** A button click or a QR scan alone never completes verification; the service does not work without AI. |
-| Supporting API | OGQ Market API — awards an OGQ Market sticker as a reward after successful verification (`api/sticker.js`). It is a bonus feature separate from the AI judgment; if the call fails, verification, alarms and every other core feature keep working |
 
 **Development assistance tools (used in planning and building)**
 
@@ -162,7 +159,6 @@ vercel dev
 - **Multilingual**: live switching among 한국어 / English / 日本語 / 中文 / Tiếng Việt / ภาษาไทย / Bahasa Indonesia / Tagalog (the AI's reasoning is also returned in the chosen language)
 - **Dark / light mode**: instant theme switching
 - **Accessibility / reliability**: offline indicator, screen-reader labels, cause-specific error messages (quota exceeded / timeout / server busy / network, etc.)
-- **OGQ sticker reward**: shows an OGQ Market sticker on successful verification (failures do not affect the core feature)
 - **Settings**: vibration, 3 alarm sounds, day-start time (for shift work), pre-capture screen flash, privacy consent notice
 - **Anonymous measurement**: visit / start / complete / return / error events recorded under an anonymous ID (viewable on the owner dashboard)
 - **Bug & suggestion reports**: in-app 💬 Report button → delivered to the inbox and by e-mail simultaneously
@@ -172,7 +168,7 @@ vercel dev
 
 ## 9. Future Ideas
 
-The following are not yet implemented; we plan to keep developing them after the 8-week coaching period.
+The following are not yet implemented; we plan to keep developing them.
 
 - **Dual alarm structure**: a second alarm matched to the time workers leave their work area
 - **Automatic shift-pattern adjustment**: change the alarm interval automatically with shift changes
@@ -228,7 +224,7 @@ Assuming deployment to real industrial sites as a B2B solution, we have designed
 - **Tier 2 contact**: the in-app 💬 report button is already in operation for bugs and suggestions; GitHub Issues will be added as an official bug-report channel
 - **Response goal**: first response within 24 hours for service-outage-level errors (currently a team-project target; to be formalized as an SLA when commercialized)
 
-### Operations Plan After Week 8
+### Operations Plan
 - **Error handling**: Errors and suggestions sent through the in-app 💬 report button reach the inbox and email immediately, and we fix them as soon as we confirm them. We also check the AI error log (type, status code, duration) on the live dashboard regularly, and analyze and fix any error that appears.
 - **Running cost**: We currently run within free-tier limits, so there is no fixed monthly cost (hosting: Vercel; database, login and push notifications: Firebase; alert scheduler: cron-job.org). Costs arise only if usage grows past the AI verification (Gemini) quota, at which point we will consider a paid plan sized to usage. Photos are not stored on our server, so there is no storage cost either.
 - **Growing the user base**: We opened an Instagram account (@water_cycle.ai) and are preparing Reels to promote the product. We track whether new users come back on the dashboard and improve accordingly.
@@ -245,7 +241,7 @@ Assuming deployment to real industrial sites as a B2B solution, we have designed
 - **Operations**: build the habit with no extra time loss by using the existing work route
 - **Data**: accumulated verification data can serve as individual / department health-management indicators
 
-## 14. Measurement & Improvement (W6–W8)
+## 14. Measurement & Improvement
 
 ### Metrics the app records itself
 We measure with **anonymous events the app records on its own**, not with surveys. No personally identifying information is stored; only a random anonymous ID generated per browser is used.
@@ -268,10 +264,10 @@ Team members' and judges' visits (`?judge=1`) are flagged as `internal` and excl
 | Complete | 15 |
 | Return | 7 |
 
-- **North Star metric**: **13** external users who passed AI verification at least once in the last 7 days (W1 start 0 → goal 10; 130% of goal)
+- **North Star metric**: **13** external users who passed AI verification at least once in the last 7 days (start 0 → goal 10; 130% of goal)
 - The largest drop-off is **visit → start (33 → 15, 54.5%)**; all 15 users who tried to take a photo passed verification.
 - Users who came back on another day: **7 / 33 (21.2%)**. Of 30 week-1 users, 4 (13.3%) came back in week 2 (10/12 only), which is provisional because week 2 is a single day.
-- Measurement period 2026-10-05 ~ 10-12 (8 days); 321 external events, with 57 team/judge events excluded. The sample is small, so the numbers show direction only. (Dashboard captures are attached to the W8 final KPI report.)
+- Measurement period 2026-10-05 ~ 10-12 (8 days); 321 external events, with 57 team/judge events excluded. The sample is small, so the numbers show direction only.
 
 ### Dashboard access
 `stats.html` (funnel · retention · daily · AI error log) and `inbox.html` (report inbox) show data **only after logging in with the owner's Google account**. Even though the page URLs are public, the data is blocked by Firestore security rules. For judging, dashboard captures are attached to the submission.
