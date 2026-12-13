@@ -9,11 +9,11 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:5173',
   'http://127.0.0.1:3000',
 ]);
-// Vercel 미리보기 배포 주소(drink-water-로 시작하는 vercel.app)도 허용
-const PREVIEW_RE = /^https:\/\/drink-water-[a-z0-9-]+\.vercel\.app$/;
+// 예전에는 drink-water-로 시작하는 모든 vercel.app 주소를 허용했는데, 다른 사람도 같은 이름으로
+// 시작하는 Vercel 사이트를 만들 수 있어서 빼고 정확히 우리 주소만 허용한다.
 
 export function isAllowedOrigin(origin) {
-  return typeof origin === 'string' && (ALLOWED_ORIGINS.has(origin) || PREVIEW_RE.test(origin));
+  return typeof origin === 'string' && ALLOWED_ORIGINS.has(origin);
 }
 
 // 허용된 출처일 때만 CORS 헤더를 붙인다. (예전처럼 '*'로 모두 허용하지 않음)

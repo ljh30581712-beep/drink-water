@@ -98,6 +98,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+// 방문자가 보낸 값을 표에 넣기 전에 HTML 기호를 무력화 (대시보드에 악성 코드가 끼어드는 것 방지)
+const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const firebaseConfig = {
   apiKey: "AIzaSyDi0OOVgGxItHEGATw1qgOvU10y5wxzyjU",
   authDomain: "water-cycle-381dd.firebaseapp.com",
@@ -202,7 +204,7 @@ async function load(){
   const fmtT = t => t ? new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(t) : '-';
   const rows = Object.keys(byUser).sort((a,b) => (byUser[b].last||0) - (byUser[a].last||0));
   $('userTable').innerHTML = '<tr><th>ID(앞 8자리)</th><th>첫 방문일</th><th class="num">방문</th><th class="num">시작</th><th class="num">완료</th><th class="num">재방문</th><th>마지막 활동(KST)</th><th></th></tr>' +
-    rows.map(id => { const u = byUser[id]; return `<tr><td>${id.slice(0,8)}</td><td>${u.first}</td><td class="num">${u.visit}</td><td class="num">${u.start}</td><td class="num">${u.complete}</td><td class="num">${u.return}</td><td>${fmtT(u.last)}</td><td class="warn">${isExcluded(id)?'제외됨':''}</td></tr>`; }).join('');
+    rows.map(id => { const u = byUser[id]; return `<tr><td>${escH(id.slice(0,8))}</td><td>${escH(u.first)}</td><td class="num">${u.visit}</td><td class="num">${u.start}</td><td class="num">${u.complete}</td><td class="num">${u.return}</td><td>${fmtT(u.last)}</td><td class="warn">${isExcluded(id)?'제외됨':''}</td></tr>`; }).join('');
 
   // AI 오류 기록 (자동 수집)
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -242,7 +244,7 @@ async function load(){
   // 일자별
   const days = Object.keys(daily).sort();
   $('daily').innerHTML = '<tr><th>날짜</th><th class="num">방문</th><th class="num">시작</th><th class="num">완료</th></tr>' +
-    days.map(d => `<tr><td>${d}</td><td class="num">${daily[d].visit.size}</td><td class="num">${daily[d].start.size}</td><td class="num">${daily[d].complete.size}</td></tr>`).join('');
+    days.map(d => `<tr><td>${escH(d)}</td><td class="num">${daily[d].visit.size}</td><td class="num">${daily[d].start.size}</td><td class="num">${daily[d].complete.size}</td></tr>`).join('');
 }
 </script>
 </body>
