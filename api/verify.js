@@ -2,11 +2,13 @@
 // 이 파일은 서버(Vercel)에서만 실행됩니다. 브라우저는 절대 이 코드를 직접 볼 수 없고,
 // API 키도 여기 환경변수로만 존재하므로 안전합니다.
 
+import { applyCors, isAllowedOrigin, clientIp, rateLimited } from './_guard.js';
+
+// 사진 1장 크기 상한. 앱은 긴 변 800px JPEG(보통 0.1~0.3MB)를 보내므로 넉넉하게 잡았다.
+const MAX_IMAGE_CHARS = 2_000_000;
+
 export default async function handler(req, res) {
-  // CORS 허용 (필요 시)
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applyCors(req, res, 'POST, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -14,10 +16,22 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'POST 요청만 허용됩니다' });
   }
+  // 우리 사이트에서 보낸 요청만 처리 (다른 사이트·프로그램이 우리 AI 키를 쓰는 것 방지)
+  if (!isAllowedOrigin(req.headers.origin)) {
+    return res.status(403).json({ error: 'FORBIDDEN_ORIGIN' });
+  }
+  // 같은 IP에서 1분에 20회, 1시간에 200회를 넘으면 잠시 막는다
+  if (rateLimited('verify:' + clientIp(req), 20, 200)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'TOO_MANY_REQUESTS' });
+  }
 
-  const { image, lang } = req.body; // base64 문자열 (data:image/jpeg;base64, 접두어 제외), lang: 'ko'|'en'|'ja'
+  const { image, lang } = req.body || {}; // base64 문자열 (data:image/jpeg;base64, 접두어 제외), lang: 'ko'|'en'|'ja'
   if (!image) {
     return res.status(400).json({ error: '이미지 데이터가 없습니다' });
+  }
+  if (typeof image !== 'string' || image.length > MAX_IMAGE_CHARS || !/^[A-Za-z0-9+/=]+$/.test(image)) {
+    return res.status(413).json({ error: 'INVALID_IMAGE' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -130,12 +144,14 @@ export default async function handler(req, res) {
     try {
       const jsonMatch = raw.match(/\{[\s\S]*\}/);
       const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
-      result = { drinking: !!parsed.drinking, reason: parsed.reason || '' };
+      result = { drinking: !!parsed.drinking, reason: String(parsed.reason || '') };
     } catch (e) {
       const upper = raw.toUpperCase();
       result = { drinking: upper.includes('YES') || upper.includes('TRUE'), reason: '' };
     }
 
+    // AI가 돌려준 이유 문구는 화면에 그대로 보이므로, 너무 길거나 HTML 기호가 섞인 경우를 정리한다
+    result.reason = result.reason.replace(/[<>&"'`]/g, '').slice(0, 60);
     return res.status(200).json(result);
   } catch (err) {
     console.error('서버 오류 상세:', err);

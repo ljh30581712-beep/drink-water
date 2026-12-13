@@ -9,6 +9,7 @@
 // 알람이 끝나면(취소·최대 횟수 도달) 문서를 삭제한다.
 
 import crypto from 'node:crypto';
+import { applyCors, isAllowedOrigin, clientIp, rateLimited } from './_guard.js';
 
 const COLLECTION = 'pushJobs';
 const MAX_SENDS = 5;            // 알람 1회당 최대 푸시 횟수 (인증 전까지 1분마다 재알림)
@@ -77,9 +78,7 @@ export async function processDue(db, messaging, now) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applyCors(req, res, 'GET, POST, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   try {
@@ -91,6 +90,9 @@ export default async function handler(req, res) {
     }
 
     if (req.method !== 'POST') return res.status(405).json({ error: 'GET 또는 POST만 허용됩니다' });
+    // 알람 예약·취소는 우리 사이트에서 온 요청만, 같은 IP에서 1분에 30회까지만 받는다
+    if (!isAllowedOrigin(req.headers.origin)) return res.status(403).json({ error: 'FORBIDDEN_ORIGIN' });
+    if (rateLimited('push:' + clientIp(req), 30, 300)) return res.status(429).json({ error: 'TOO_MANY_REQUESTS' });
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const { action, token } = body;
