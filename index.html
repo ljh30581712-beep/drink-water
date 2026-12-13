@@ -230,6 +230,8 @@
   body.light .verdict.yes{ background:rgba(14,156,140,.1); }
 
   .footnote{ font-size:11px; color:var(--text-dim); line-height:1.6; text-align:center; margin-top:18px; }
+  .seonbom-badge{ text-align:center; margin:14px 0 8px; }
+  .seonbom-badge img{ max-width:100%; height:auto; vertical-align:middle; }
 
   .lang-switch{ display:flex; gap:4px; margin-top:6px; flex-wrap:wrap; align-items:center; }
   .lang-btn{
@@ -1673,6 +1675,10 @@ const { useState, useEffect, useRef, useCallback } = (() => {
 
       <div class="footnote">
         ${t('footnote')}
+      </div>
+
+      <div class="seonbom-badge">
+        <a href="https://seonbom.com/b/water-cycle-3t1os?f=badge" target="_blank" rel="noopener"><img src="https://seonbom.com/badge/water-cycle-3t1os.svg" alt="선봄 출품작 · Exhibited on SEONBOM" width="220" height="44"></a>
       </div>
 
       ${state.camOpen ? renderModal() : ''}
