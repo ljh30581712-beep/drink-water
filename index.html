@@ -1573,8 +1573,8 @@ const { useState, useEffect, useRef, useCallback } = (() => {
       <div class="account-row">
         ${state.user
           ? `<div class="account-info">
-               <img src="${state.user.photoURL || ''}" class="account-avatar" onerror="this.style.display='none'">
-               <span class="account-name">${state.user.displayName || state.user.email || ''}</span>
+               <img src="${escapeHtml(state.user.photoURL || '')}" class="account-avatar" onerror="this.style.display='none'">
+               <span class="account-name">${escapeHtml(state.user.displayName || state.user.email || '')}</span>
                ${state.syncing ? `<span class="sync-dot" title="${t('syncingNote')}"></span>` : ''}
                <button class="ghost" id="btnHistory" style="font-size:11px; padding:5px 10px;">${t('btnHistory')}</button>
                <button class="ghost" id="btnLogout" style="font-size:11px; padding:5px 10px;">${t('btnLogout')}</button>
@@ -2330,7 +2330,7 @@ const { useState, useEffect, useRef, useCallback } = (() => {
 
       state.verdict = isYes ? 'yes' : 'no';
       if(isYes) trackEvent('complete');   // 핵심 행동 완료(AI 인증 성공)
-      state.verdictReason = reason;
+      state.verdictReason = escapeHtml(reason); // 서버에서도 정리하지만, 화면에 넣기 전에 한 번 더 무력화
       render();
       if(isYes){
         setTimeout(()=>{ closeCamera(); completeDrink(); }, 900);

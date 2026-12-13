@@ -1,11 +1,33 @@
 rules_version = '2';
-// Water-Cycle Firestore 보안 규칙 (Firebase 콘솔 → Firestore → 규칙 에 게시된 내용과 동일)
+// Water-Cycle Firestore 보안 규칙
+// 이 파일 내용 전체를 Firebase 콘솔 → Firestore Database → 규칙 에 붙여넣고 "게시"해야 실제로 적용된다.
 // - users   : 로그인한 본인만 자기 기록 읽기/쓰기
 // - events  : 누구나 정해진 형식의 익명 이벤트 "생성"만 가능, 읽기는 소유자 계정만
 // - feedback: 누구나 정해진 형식의 제보 "생성"만 가능, 읽기는 소유자 계정만
 // - pushJobs: 규칙에 없음 → 클라이언트 접근 전부 차단 (서버 api/push.js가 Admin SDK로만 접근)
+// - 그 밖의 모든 경로: 규칙에 없으므로 전부 차단
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // 관리자(나) 확인: 이메일이 같고, 구글이 실제로 확인한 이메일이어야 한다.
+    // (이메일 확인 조건이 없으면, 이메일·비밀번호 가입이 켜져 있을 때 남이 내 이메일로 가입해 통계를 볼 수 있다)
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'ljh30581712@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    // 익명 ID: 영문·숫자·하이픈만, 최대 64자
+    function validAnonId(v) {
+      return v is string && v.matches('^[A-Za-z0-9-]{1,64}$');
+    }
+    // 날짜: YYYY-MM-DD 형식만
+    function validDay(v) {
+      return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    // 언어 코드: 없거나, 8자 이하 문자열 (아주 긴 글자로 저장 공간을 채우는 것 방지)
+    function validLang(d) {
+      return !('lang' in d) || (d.lang is string && d.lang.size() <= 8);
+    }
 
     match /users/{userId}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
@@ -14,32 +36,29 @@ service cloud.firestore {
     match /events/{eventId} {
       allow create: if request.resource.data.keys().hasOnly(['anonId','type','day','internal','lang','detail','ts'])
                     && request.resource.data.type in ['visit','start','complete','return','error']
-                    && request.resource.data.anonId is string
-                    && request.resource.data.anonId.size() <= 64
-                    && request.resource.data.day is string
-                    && request.resource.data.day.size() == 10
+                    && validAnonId(request.resource.data.anonId)
+                    && validDay(request.resource.data.day)
+                    && (!('internal' in request.resource.data) || request.resource.data.internal is bool)
+                    && validLang(request.resource.data)
                     && (!('detail' in request.resource.data) || (request.resource.data.detail is string && request.resource.data.detail.size() <= 100))
                     && request.resource.data.ts == request.time;
-      allow read: if request.auth != null
-                  && request.auth.token.email == 'ljh30581712@gmail.com';
+      allow read: if isOwner();
       allow update, delete: if false;
     }
 
     match /feedback/{feedbackId} {
       allow create: if request.resource.data.keys().hasOnly(['anonId','kind','message','lastError','day','lang','ts'])
                     && request.resource.data.kind in ['error','idea','etc']
-                    && request.resource.data.anonId is string
-                    && request.resource.data.anonId.size() <= 64
+                    && validAnonId(request.resource.data.anonId)
                     && request.resource.data.message is string
                     && request.resource.data.message.size() > 0
                     && request.resource.data.message.size() <= 1000
                     && request.resource.data.lastError is string
                     && request.resource.data.lastError.size() <= 200
-                    && request.resource.data.day is string
-                    && request.resource.data.day.size() == 10
+                    && validDay(request.resource.data.day)
+                    && validLang(request.resource.data)
                     && request.resource.data.ts == request.time;
-      allow read: if request.auth != null
-                  && request.auth.token.email == 'ljh30581712@gmail.com';
+      allow read: if isOwner();
       allow update, delete: if false;
     }
   }

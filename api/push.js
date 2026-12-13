@@ -96,7 +96,8 @@ export default async function handler(req, res) {
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const { action, token } = body;
-    if (typeof token !== 'string' || token.length < 50 || token.length > 4096) {
+    // FCM 토큰은 영문·숫자와 : _ - 같은 기호로만 된 100~200자 정도 문자열이다. 이상한 값은 저장하지 않는다.
+    if (typeof token !== 'string' || !/^[A-Za-z0-9_:.\-]{50,1024}$/.test(token)) {
       return res.status(400).json({ error: 'invalid token' });
     }
     const { db } = await getDeps();
